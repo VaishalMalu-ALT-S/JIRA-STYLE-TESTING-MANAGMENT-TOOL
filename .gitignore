@@ -1,0 +1,19 @@
+node_modules
+dist
+.env
+.env.*
+!.env.example
+test-results
+playwright-report
+test-results-shots
+
+# local tooling
+*.log
+coverage
+.claude
+.vite
+supabase/.temp
+supabase/.branches
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
