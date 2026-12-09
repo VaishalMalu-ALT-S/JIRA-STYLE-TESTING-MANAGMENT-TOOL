@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { Pencil, Plus, Trash2 } from 'lucide-react'
+import { Pencil, Plus, Trash2, Upload } from 'lucide-react'
 import { useState } from 'react'
 import { useFieldArray, useForm } from 'react-hook-form'
 import { Link, useNavigate, useParams } from 'react-router-dom'
@@ -100,6 +100,7 @@ export function TestCases() {
   return (
     <Page title="Test repository" actions={<>
       <ExportButtons name="test-cases" rows={rows.map((c) => ({ key: c.key, title: c.title, module: moduleName(c.module_id), priority: c.priority, type: c.type, minutes: c.est_minutes, status: c.status, version: c.version }))} />
+      {canEdit && <Link className="card inline-flex items-center gap-1.5 px-3 py-1.5 font-medium" to={`/p/${projectId}/import`}><Upload className="size-4" />Bulk upload</Link>}
       {canEdit && <Button variant="primary" onClick={() => setCreating(true)}><Plus className="size-4" />New test case</Button>}
     </>}>
       <div className="grid gap-4 lg:grid-cols-[16rem_1fr]">
@@ -111,7 +112,7 @@ export function TestCases() {
         {canEdit && selected.size > 0 && <Button variant="danger" disabled={archive.isPending} onClick={() => archive.mutate()}>Archive {selected.size} selected</Button>}
       </div>
       <QueryState q={cases}>
-        <Table rows={rows} rowKey={(c) => c.id} search={(c) => `${c.key} ${c.title} ${c.tags?.join(' ') ?? ''}`} empty="No test cases here yet. Create one, or drag some into this folder." selected={selected} onSelect={canEdit ? setSelected : undefined}
+        <Table rows={rows} rowKey={(c) => c.id} search={(c) => `${c.key} ${c.title} ${c.tags?.join(' ') ?? ''}`} empty={canEdit ? <>No test cases here yet. Create one, <Link className="text-primary" to={`/p/${projectId}/import`}>bulk upload a file</Link>, or drag some into this folder.</> : 'No test cases here yet.'} selected={selected} onSelect={canEdit ? setSelected : undefined}
           columns={[
             { head: 'Key', cell: (c) => <Link className="text-primary whitespace-nowrap" to={c.id}>{c.key}</Link>, sort: (c) => c.key },
             { head: 'Title', cell: (c) => <div draggable={canEdit} onDragStart={(e) => e.dataTransfer.setData('text/plain', `case:${c.id}`)} className={canEdit ? 'cursor-grab' : ''}>{c.title}

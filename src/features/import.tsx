@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
-import { Download } from 'lucide-react'
+import { Download, Upload } from 'lucide-react'
 import Papa from 'papaparse'
-import { useState, type ChangeEvent } from 'react'
+import { useState, type ChangeEvent, type DragEvent } from 'react'
 import { Badge, Button, download, downloadXlsx, ExportButtons, Field, fmtDateTime, label, Modal, Page, QueryState, Table, useAction, useToast } from '../components/ui'
 import { toCsv } from '../lib/csv'
 import { detectColumns, FIELDS, groupRows, jsonToRows, TEMPLATE, validate, type Mapping, type Row } from '../lib/importer'
@@ -45,20 +45,29 @@ export function ImportPage() {
   const errors = useQuery({ queryKey: ['importErrors', viewing], enabled: !!viewing, queryFn: async () =>
     must(await supabase.from('import_errors').select('row_number, title, message').eq('batch_id', viewing!).order('row_number')) })
 
-  async function choose(e: ChangeEvent<HTMLInputElement>) {
-    const f = e.target.files?.[0]
-    e.target.value = ''
-    if (!f) return
-    try {
-      const rows = await parseFile(f)
-      if (!rows.length) throw new Error('The file has no data rows')
-      const headers = [...new Set(rows.flatMap(Object.keys))]
-      setFile({ name: f.name, rows, headers })
-      setMap(detectColumns(headers))
-    } catch (err) {
-      toast(err instanceof Error ? err.message : 'Could not read the file', true)
+  const [over, setOver] = useState(false)
+  // several files are merged into one preview; a file that cannot be read is reported and skipped
+  async function load(list: File[]) {
+    if (!list.length) return
+    const rows: Row[] = []
+    const used: string[] = []
+    for (const f of list) {
+      try {
+        const part = await parseFile(f)
+        if (!part.length) throw new Error('has no data rows')
+        rows.push(...part)
+        used.push(f.name)
+      } catch (err) {
+        toast(`${f.name}: ${err instanceof Error ? err.message : 'could not be read'}`, true)
+      }
     }
+    if (!rows.length) return
+    const headers = [...new Set(rows.flatMap(Object.keys))]
+    setFile({ name: (used.length > 1 ? `${used.length} files: ${used.join(', ')}` : used[0]).slice(0, 200), rows, headers })
+    setMap(detectColumns(headers))
   }
+  const choose = (e: ChangeEvent<HTMLInputElement>) => { const list = [...(e.target.files ?? [])]; e.target.value = ''; void load(list) }
+  const drop = (e: DragEvent) => { e.preventDefault(); setOver(false); void load([...e.dataTransfer.files]) }
 
   const checked = file ? validate(groupRows(file.rows, map), {
     titles: (cases.data ?? []).filter((c) => c.status !== 'archived').map((c) => c.title),
@@ -76,13 +85,19 @@ export function ImportPage() {
   }, 'Import finished', () => setFile(undefined))
 
   return (
-    <Page title="Bulk import" actions={<>
+    <Page title="Bulk upload" actions={<>
       <Button onClick={() => download('test-case-template.csv', toCsv(TEMPLATE))}><Download className="size-4" />CSV template</Button>
       <Button onClick={() => downloadXlsx('test-case-template.xlsx', TEMPLATE)}><Download className="size-4" />Excel template</Button>
       <Button onClick={() => download('test-case-template.json', JSON.stringify([{ title: TEMPLATE[0].title, priority: 'high', steps: [{ action: 'Open the sign-in page', expected: 'The form is shown' }] }], null, 2), 'application/json')}><Download className="size-4" />JSON template</Button>
     </>}>
       <div className="card space-y-3 p-4">
-        <Field label="Upload .xlsx, .csv or .json (up to 5 MB, 2000 test cases)"><input type="file" accept=".xlsx,.csv,.json" className="input" onChange={choose} /></Field>
+        <label onDragOver={(e) => { e.preventDefault(); setOver(true) }} onDragLeave={() => setOver(false)} onDrop={drop}
+          className={`flex cursor-pointer flex-col items-center gap-2 rounded-2xl border-2 border-dashed p-8 text-center transition-colors ${over ? 'border-primary bg-primary/5' : 'border-line'}`}>
+          <Upload className="size-7 text-primary" />
+          <span className="font-semibold">Drop test scripts here, or click to choose files</span>
+          <span className="text-slate-500">.xlsx, .csv or .json · several files at once · up to 5 MB each, 2000 test cases per upload</span>
+          <input type="file" multiple accept=".xlsx,.csv,.json" className="sr-only" aria-label="Upload files" onChange={choose} />
+        </label>
         <p className="text-slate-500">One row per step. A row with a new title starts a test case; rows with a blank title add steps to it.</p>
       </div>
 

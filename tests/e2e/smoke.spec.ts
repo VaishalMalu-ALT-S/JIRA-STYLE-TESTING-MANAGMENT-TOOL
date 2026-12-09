@@ -32,7 +32,7 @@ async function signedIn(page: Page) {
 
 const routes: [string, string][] = [
   ['/', 'Here is where testing stands'], ['/projects', 'Projects'], ['/organization', 'Organization'], ['/profile', 'Profile'], ['/search?q=sign', 'Results for "sign"'],
-  [`/p/${pid}`, 'QA Execution Dashboard'], [`/p/${pid}/analytics`, 'Website reports'], [`/p/${pid}/tests`, 'Test repository'], [`/p/${pid}/traceability`, 'Traceability matrix'], [`/p/${pid}/tests/c1`, 'WEB-TC1 · Sign in'], [`/p/${pid}/import`, 'Bulk import'],
+  [`/p/${pid}`, 'QA Execution Dashboard'], [`/p/${pid}/analytics`, 'Website reports'], [`/p/${pid}/tests`, 'Test repository'], [`/p/${pid}/traceability`, 'Traceability matrix'], [`/p/${pid}/tests/c1`, 'WEB-TC1 · Sign in'], [`/p/${pid}/import`, 'Bulk upload'],
   [`/p/${pid}/schedule`, 'Schedule'], [`/p/${pid}/execute`, 'Run tests'], [`/p/${pid}/execute/e1`, 'WEB-TC1 · Sign in'], [`/p/${pid}/items`, 'QA board'],
   [`/p/${pid}/items/b1`, 'WEB-1 · Sign in returns an error'], [`/p/${pid}/settings`, 'Project settings'], [`/p/${pid}/reports`, 'Billing and monthly calculations'], [`/p/${pid}/activity`, 'Activity and audit log'],
 ]
@@ -63,8 +63,9 @@ test('create dialog validates and import previews a file', async ({ page }) => {
   await page.getByRole('button', { name: 'Save', exact: true }).click()
   await expect(page.getByText('Summary is required')).toBeVisible()
   await page.goto(`/p/${pid}/import`)
-  await page.locator('input[type=file]').setInputFiles({ name: 'cases.csv', mimeType: 'text/csv', buffer: Buffer.from('Test Case,Step,Expected\nNew case,Open,Loads\n,Submit,Done\nNo steps,,\n') })
-  await expect(page.getByText('1 valid · 1 invalid · 0 already exist')).toBeVisible()
+  await page.locator('input[type=file]').setInputFiles([{ name: 'cases.csv', mimeType: 'text/csv', buffer: Buffer.from('Test Case,Step,Expected\nNew case,Open,Loads\n,Submit,Done\nNo steps,,\n') }, { name: 'more.csv', mimeType: 'text/csv', buffer: Buffer.from('Test Case,Step,Expected\nSecond file case,Open,Loads\n') }])
+  await expect(page.getByText('2 valid · 1 invalid · 0 already exist')).toBeVisible()
+  await expect(page.getByText('2 files: cases.csv, more.csv')).toBeVisible()
 })
 
 test('command palette, dark mode, and one-key failing opens a prefilled bug', async ({ page }) => {

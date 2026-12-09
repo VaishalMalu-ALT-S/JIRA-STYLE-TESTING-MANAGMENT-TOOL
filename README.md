@@ -10,7 +10,7 @@ A testing management and scheduling system: plan tests, run them, log defects, r
 |---|---|
 | **Dashboard** | Total tests, pass rate, open bugs by severity, story coverage, and a filterable test run table |
 | **Test repository** | Nested folders with drag and drop, tags, priorities, versioned steps, test cycles |
-| **Bulk import** | XLSX, CSV or JSON with preview and per-row rejection reasons |
+| **Bulk upload** | Drag and drop several XLSX, CSV or JSON files; column mapping, preview, per-row rejection reasons, templates |
 | **Scheduling** | Deterministic proposals (skills, leave, holidays, dependencies), PM approval, calendar, missed-test detection |
 | **Execution** | Step-by-step runner, `P` / `F` / `B` shortcuts, one-click bug from a failed step, evidence upload |
 | **Defects & board** | Kanban board, controlled defect workflow, comments, links, retest-only verification |
@@ -87,7 +87,7 @@ This is a summary. The exact rules are in the [permission matrix](docs/RLS_PERMI
 1. **Sign up and create an organization.** Invite teammates by email under *Organization*. No email is sent: they register with that address.
 2. **Create a project** under *Projects*, or press **Load sample project** for a demo store with test cases, cycles and bugs.
 3. **Set up the project** in *Settings*: members and roles, requirements, environments, holidays and leave.
-4. **Build the repository** in *Test Repository*: folders, cases with preconditions and steps, or use *Bulk Import*.
+4. **Build the repository** in *Test Repository*: folders, cases with preconditions and steps, or use *Bulk Upload* (also a button on the repository page).
 5. **Schedule** with *Generate proposal*; a PM approves it from the list view.
 6. **Execute** in *Test Execution*. Mark steps `P`, `F` or `B`, attach evidence, then finish the run.
 7. **Fix and retest.** A developer moves the defect to *Ready for retest*; a tester runs it from the retest queue.

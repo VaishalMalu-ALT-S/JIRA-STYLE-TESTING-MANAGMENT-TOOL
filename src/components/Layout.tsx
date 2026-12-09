@@ -20,7 +20,7 @@ const PROJECT_NAV: { to: string; text: string; icon: DoodleName; roles?: Role[] 
   { to: 'traceability', text: 'Traceability', icon: 'thread', roles: STAFF },
   { to: 'analytics', text: 'Reports', icon: 'chart' },
   { to: 'schedule', text: 'Schedule', icon: 'calendar', roles: STAFF },
-  { to: 'import', text: 'Bulk Import', icon: 'upload', roles: ['admin', 'pm', 'qa_lead'] },
+  { to: 'import', text: 'Bulk Upload', icon: 'upload', roles: ['admin', 'pm', 'qa_lead'] },
   { to: 'reports', text: 'Billing', icon: 'receipt', roles: ['admin', 'pm', 'viewer'] },
   { to: 'activity', text: 'Activity', icon: 'clock', roles: ['admin', 'pm'] },
   { to: 'settings', text: 'Settings', icon: 'gear' },
