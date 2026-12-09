@@ -54,8 +54,8 @@ function Chart({ title, data, x, bars }: { title: string; data: object[]; x: str
 
 function Donut({ title, data }: { title: string; data: { name: string; value: number; color: string }[] }) {
   return (
-    <section className="card p-3">
-      <h2 className="font-semibold">{title}</h2>
+    <section className="card lift p-5">
+      <h2 className="mb-1 text-base font-bold">{title}</h2>
       {!data.some((d) => d.value) ? <Empty>Nothing to chart yet</Empty> : (
         <ResponsiveContainer width="100%" height={220}>
           <PieChart><Pie data={data} dataKey="value" nameKey="name" innerRadius={55} outerRadius={80} isAnimationActive={false}>{data.map((d) => <Cell key={d.name} fill={d.color} />)}</Pie><Tooltip /><Legend /></PieChart>
@@ -95,12 +95,12 @@ function ProjectHealth({ projectId }: { projectId: string }) {
   ]
   return (
     <div className="space-y-3">
-      <div className="grid gap-3 sm:grid-cols-3">{cards.map(([k, v, hint]) => <div key={k} className="card border-t-4 border-t-primary p-3"><div className="text-slate-500">{k}</div><div className="text-2xl font-bold">{v}</div><div className="text-xs text-slate-500">{hint}</div></div>)}</div>
+      <div className="grid gap-3 sm:grid-cols-3">{cards.map(([k, v, hint]) => <div key={k} className="card lift p-5"><div className="text-slate-500">{k}</div><div className="my-1 text-3xl font-extrabold tracking-tight"><CountUp value={v} /></div><div className="text-xs text-slate-500">{hint}</div></div>)}</div>
       <div className="grid gap-3 lg:grid-cols-2">
         <Donut title="Latest result per test case" data={[{ name: 'Passed', value: passed, color: '#00875a' }, { name: 'Failed', value: count('fail'), color: '#de350b' },
           { name: 'Blocked', value: count('blocked'), color: '#ff991f' }, { name: 'Not run', value: total - passed - count('fail') - count('blocked'), color: '#a8a29e' }]} />
-        <section className="card p-3">
-          <h2 className="mb-2 font-semibold">Sprint burn-up</h2>
+        <section className="card lift p-5">
+          <h2 className="mb-3 text-base font-bold">Sprint burn-up</h2>
           {!burn.size ? <Empty>Run a few tests to start the line</Empty> : (
             <ResponsiveContainer width="100%" height={220}>
               <AreaChart data={[...burn].map(([day, n]) => ({ day, passed: n, total }))}>
@@ -164,7 +164,6 @@ export function Dashboard() {
       </div>
       <QueryState q={q}>
         {s && <>
-          {projectId && role && role !== 'viewer' && <ProjectHealth projectId={projectId} />}
           <section className="card hero flex flex-wrap items-center gap-6 p-6">
             <div className="relative grid place-items-center">
               <Ring percent={s.test_cases ? (s.executed_cases / s.test_cases) * 100 : 0} className="size-32" />
@@ -188,6 +187,7 @@ export function Dashboard() {
             })}
           </div>
           <p className="text-slate-500">Pass, fail and blocked count runs in the selected dates. Other figures are current.</p>
+          {projectId && role && role !== 'viewer' && <ProjectHealth projectId={projectId} />}
           <div className="grid gap-3 lg:grid-cols-2">
             <Chart title="Execution trend" data={s.trend} x="day" bars={[['pass', 'Pass', '#00875a'], ['fail', 'Fail', '#de350b'], ['blocked', 'Blocked', '#ff991f']]} />
             <Chart title="New defects" data={s.defect_trend} x="day" bars={[['opened', 'Opened', '#8b5cf6']]} />

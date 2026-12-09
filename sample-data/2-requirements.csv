@@ -1,0 +1,9 @@
+﻿code,title,module
+US-101,Shoppers can sign in and recover their account,Authentication
+US-102,Shoppers can find products quickly,Catalogue
+US-103,Shoppers can manage their cart,Cart
+US-104,Shoppers can check out as a guest or member,Checkout
+US-105,Payments are safe and clear,Payments
+US-106,Shoppers can track and return orders,Orders
+US-107,Shoppers can manage their account,Account
+US-108,Shoppers get GST invoices,Payments

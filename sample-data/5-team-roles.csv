@@ -1,0 +1,7 @@
+﻿person,project_role,skills
+Project manager,pm,
+QA lead,qa_lead,"api, performance"
+Tester one,tester,"web, mobile"
+Tester two,tester,"web, api"
+Developer,developer,
+Client reviewer,viewer,

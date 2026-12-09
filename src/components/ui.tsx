@@ -3,7 +3,7 @@ import { ChevronDown, ChevronUp, Download, Inbox, Loader2, X } from 'lucide-reac
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from 'react'
 import { toCsv } from '../lib/csv'
 
-const NAMES: Record<string, string> = { todo: 'Backlog', ready_for_qa: 'Ready for QA', in_testing: 'In testing', bug_found: 'Bug found', done: 'Verified & done' }
+const NAMES: Record<string, string> = { todo: 'Backlog', ready_for_qa: 'Ready for QA', in_testing: 'In testing', bug_found: 'Bug found', done: 'Verified & done', pm: 'PM', qa_lead: 'QA lead', viewer: 'Client / viewer', admin: 'Admin', in_review: 'In review' }
 export const label = (s: string) => NAMES[s] ?? s.replace(/_/g, ' ').replace(/^\w/, (c) => c.toUpperCase())
 export const fmtDateTime = (s: string | null) => (s ? new Date(s).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : '—')
 
@@ -152,7 +152,7 @@ export function Table<T>({ rows, columns, rowKey, search, empty = 'Nothing here 
   }
   return (
     <div className="card overflow-hidden">
-      {search && <div className="border-b border-line p-2"><input aria-label="Search table" className="input max-w-xs" placeholder="Search…" value={text} onChange={(e) => { setText(e.target.value); setPage(0) }} /></div>}
+      {search && <div className="border-b border-line p-3"><input aria-label="Search table" className="input max-w-xs" placeholder="Search…" value={text} onChange={(e) => { setText(e.target.value); setPage(0) }} /></div>}
       {!filtered.length ? <Empty>{text ? 'No matches.' : empty}</Empty> : (
         <div className="overflow-x-auto">
           <table className="stack w-full text-left">
@@ -160,7 +160,7 @@ export function Table<T>({ rows, columns, rowKey, search, empty = 'Nothing here 
               <tr>
                 {onSelect && <th className="w-8 px-3"><input type="checkbox" aria-label="Select page" checked={visible.every((r) => selected?.has(rowKey(r)))} onChange={(e) => toggle(visible.map(rowKey), e.target.checked)} /></th>}
                 {columns.map((c, i) => (
-                  <th key={c.head} className="px-3 py-2 font-semibold whitespace-nowrap">
+                  <th key={c.head} className="px-3 py-2.5 font-semibold whitespace-nowrap">
                     {c.sort ? <button type="button" className="inline-flex items-center gap-1 uppercase" onClick={() => setSort({ i, dir: sort?.i === i && sort.dir === 1 ? -1 : 1 })}>
                       {c.head}{sort?.i === i && (sort.dir === 1 ? <ChevronUp className="size-3" /> : <ChevronDown className="size-3" />)}</button> : c.head}
                   </th>
@@ -170,8 +170,8 @@ export function Table<T>({ rows, columns, rowKey, search, empty = 'Nothing here 
             <tbody>
               {visible.map((r) => (
                 <tr key={rowKey(r)} className="border-t border-line hover:bg-slate-50">
-                  {onSelect && <td data-label="Select" className="px-3"><input type="checkbox" aria-label="Select row" checked={selected?.has(rowKey(r)) ?? false} onChange={(e) => toggle([rowKey(r)], e.target.checked)} /></td>}
-                  {columns.map((c) => <td key={c.head} data-label={c.head} className="px-3 py-2 align-top"><div className="min-w-0">{c.cell(r)}</div></td>)}
+                  {onSelect && <td data-label="Select" className="px-3 align-middle"><input type="checkbox" aria-label="Select row" checked={selected?.has(rowKey(r)) ?? false} onChange={(e) => toggle([rowKey(r)], e.target.checked)} /></td>}
+                  {columns.map((c) => <td key={c.head} data-label={c.head} className="px-3 py-2.5 align-middle"><div className="min-w-0">{c.cell(r)}</div></td>)}
                 </tr>
               ))}
             </tbody>

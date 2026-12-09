@@ -119,7 +119,7 @@ export function SchedulePage() {
       <QueryState q={q}>
         {view === 'calendar' ? (
           <div className="card overflow-x-auto p-3">
-            <FullCalendar plugins={[dayGridPlugin, timeGridPlugin]} initialView={window.innerWidth < 640 ? 'timeGridDay' : 'timeGridWeek'} height={600} scrollTime="08:00:00" firstDay={1} nowIndicator allDaySlot={false}
+            <FullCalendar plugins={[dayGridPlugin, timeGridPlugin]} initialView={window.innerWidth < 640 ? 'timeGridDay' : 'timeGridWeek'} height="auto" slotMinTime="06:00:00" slotMaxTime="22:00:00" expandRows firstDay={1} nowIndicator allDaySlot={false}
               headerToolbar={{ left: 'prev,next today', center: 'title', right: 'timeGridDay,timeGridWeek,dayGridMonth' }}
               events={rows.filter((s) => COLORS[s.status]).map((s) => ({ id: s.id, title: `${caseName(s.test_case_id)} · ${name(s.assignee_id)} (${s.status})`, start: s.starts_at, end: s.ends_at, color: COLORS[s.status] }))} />
           </div>

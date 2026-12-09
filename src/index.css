@@ -76,7 +76,7 @@ body { background-color: var(--color-canvas); }
   content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.3s;
   background: radial-gradient(16rem circle at var(--mx, 50%) var(--my, 50%), rgb(139 92 246 / 0.1), transparent 70%);
 }
-.card:hover::after { opacity: 1; }
+.lift:hover::after { opacity: 1; }
 .lift:hover { translate: 0 -4px; border-color: #a99bff; box-shadow: 0 22px 40px -20px rgb(91 69 240 / 0.5); }
 .input { border-radius: 0.8rem; transition: box-shadow 0.2s, border-color 0.2s; }
 .input:focus { border-color: #8b5cf6; box-shadow: 0 0 0 4px rgb(139 92 246 / 0.15); }
@@ -126,3 +126,12 @@ a:hover .doodle, button:hover .doodle, .lift:hover .doodle { animation: wiggle 0
   main button, header button, aside a, header summary { min-height: 2.5rem; min-width: 2.5rem; }
   input[type='checkbox'] { width: 1.25rem; height: 1.25rem; }
 }
+
+/* Consistent top-bar controls */
+.chip { display: inline-flex; align-items: center; justify-content: center; height: 2.25rem; padding-inline: 0.85rem; border: 1px solid var(--color-line); border-radius: 999px; font-size: 0.75rem; font-weight: 600; background: var(--color-surface); }
+.chip:hover { border-color: #a99bff; }
+.nav-caption { padding: 0.9rem 0.75rem 0.3rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-slate-500); }
+.board-col { background: color-mix(in srgb, var(--color-slate-100) 70%, transparent); border: 1px solid var(--color-line); min-height: 14rem; }
+@media (pointer: fine) { .move-menu { opacity: 0; height: 0; margin: 0; padding: 0; border: 0; min-height: 0; overflow: hidden; } article:hover .move-menu, .move-menu:focus { opacity: 1; height: auto; margin-top: 0.5rem; padding: 0.25rem 0.5rem; border-width: 1px; } }
+.fc .fc-toolbar-title { font-size: 1.1rem; }
+.fc .fc-button { border-radius: 0.75rem; text-transform: capitalize; }

@@ -12,7 +12,7 @@ export function ThemeToggle() {
     localStorage.setItem('theme', dark ? 'dark' : 'light')
   }, [dark])
   return (
-    <button type="button" className="rounded-full px-2 py-1 font-semibold" aria-pressed={dark} aria-label="Dark mode" title={dark ? 'Switch to day' : 'Switch to dark mode'} onClick={() => setDark(!dark)}>
+    <button type="button" className="chip" aria-pressed={dark} aria-label="Dark mode" title={dark ? 'Switch to day' : 'Switch to dark mode'} onClick={() => setDark(!dark)}>
       {dark ? 'Light' : 'Dark'}
     </button>
   )

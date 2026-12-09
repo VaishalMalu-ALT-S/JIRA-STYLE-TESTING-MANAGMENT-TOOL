@@ -1,0 +1,39 @@
+﻿title,module,requirement,priority,type,est_minutes,preconditions,step_action,step_expected
+Pay with UPI,Payments,US-105,critical,smoke,20,Order ready for payment,Choose UPI and enter a test UPI ID,The ID is accepted
+,,,,,,,Approve the request in the test UPI app,Payment is confirmed
+,,,,,,,Wait for redirect,The order confirmation page opens
+Pay with a credit card,Payments,US-105,critical,smoke,20,Order ready for payment,Choose Card and enter the test card,Card type is detected
+,,,,,,,Complete the 3-D Secure step,Payment is confirmed
+Show a clear message when payment fails,Payments,US-105,high,functional,15,Order ready; test card set to decline,Pay with the declined test card,A plain-language failure message appears
+,,,,,,,Press Try again,The payment options are shown and the cart is intact
+Payment is not charged twice on double click,Payments,US-105,critical,security,15,Order ready for payment,Double-click Pay now,Only one payment request is sent
+,,,,,,,Check the order list,Exactly one order exists
+Refund an order to the original method,Payments,US-105,high,integration,30,A paid order exists,Cancel the order,Refund is started
+,,,,,,,Check the payment status after the refund window,Status shows Refunded with the amount
+Send the GST invoice by email,Payments,US-108,medium,functional,15,A paid order exists,Open the order and press Email invoice,A success message appears
+,,,,,,,Open the email and the attachment,The invoice shows the correct GSTIN and tax split
+Invoice PDF has the correct layout,Payments,US-108,low,usability,10,A paid order exists,Download the invoice PDF,It opens without errors
+,,,,,,,"Check logo, address and totals",Nothing is cut off
+Cash on delivery limit is enforced,Payments,US-105,medium,functional,10,Cart total above the COD limit,Choose Cash on delivery,A message explains the limit and COD is disabled
+Track an order through its stages,Orders,US-106,high,functional,15,A shipped order exists,Open Orders and select the order,"Timeline shows Placed, Packed, Shipped"
+,,,,,,,Refresh after delivery,Timeline shows Delivered with the date
+Cancel an order before it ships,Orders,US-106,high,functional,10,"A placed, unshipped order exists",Press Cancel order and confirm,Status becomes Cancelled
+,,,,,,,Check the email,A cancellation email arrives
+Cannot cancel after the order ships,Orders,US-106,medium,functional,5,A shipped order exists,Open the shipped order,Cancel order is not offered; Return is offered after delivery
+Start a return within the return window,Orders,US-106,high,functional,20,A delivered order within 7 days,Press Return and pick a reason,The reason is required
+,,,,,,,Choose a pickup slot and submit,A return request number is shown
+Return is refused after the window closes,Orders,US-106,medium,functional,5,A delivered order older than 7 days,Open the order,Return is not offered and the rule is explained
+Order history lists newest first,Orders,US-106,low,usability,5,Member has several orders,Open Orders,The newest order is at the top
+Update profile name and phone,Account,US-107,medium,functional,10,The user is signed in,Open Profile and edit the name and phone,Fields accept valid input
+,,,,,,,Press Save,A saved message shows and the header name updates
+Add and delete a saved address,Account,US-107,medium,functional,10,The user is signed in,Add a new address,It appears in the list
+,,,,,,,Delete the address,It is removed after confirmation
+Add a product to the wishlist,Account,US-107,low,functional,5,The user is signed in,Press the heart on a product,The product appears in the wishlist
+Change the account password,Account,US-107,high,security,10,The user is signed in,Enter the current and new password,Strength hint updates
+,,,,,,,Submit and sign in again with the new password,Sign in succeeds; the old password fails
+Delete the account,Account,US-107,low,security,15,The user is signed in,Press Delete account and confirm with the password,The account is removed and the user is signed out
+,,,,,,,Try to sign in again,Sign in fails
+Switch language to Gujarati,Account,US-107,low,usability,10,The user is signed in,Choose Gujarati in the language menu,Labels switch to Gujarati
+,,,,,,,Reload the page,The choice is remembered
+Order confirmation email arrives,Orders,US-106,medium,integration,15,A new paid order,Place an order,The confirmation page shows the order number
+,,,,,,,Check the inbox within 2 minutes,The email has the same number and total

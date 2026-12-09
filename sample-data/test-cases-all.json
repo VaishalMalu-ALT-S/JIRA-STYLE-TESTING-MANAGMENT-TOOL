@@ -1,0 +1,924 @@
+[
+  {
+    "title": "Sign in with a valid email and password",
+    "module": "Authentication",
+    "requirement": "US-101",
+    "priority": "critical",
+    "type": "smoke",
+    "est_minutes": "10",
+    "preconditions": "A verified account exists",
+    "steps": [
+      {
+        "action": "Open the sign-in page",
+        "expected": "The form is shown"
+      },
+      {
+        "action": "Enter the email and password",
+        "expected": "Fields accept the input"
+      },
+      {
+        "action": "Press Sign in",
+        "expected": "The account home opens with the user name shown"
+      }
+    ]
+  },
+  {
+    "title": "Reject a wrong password",
+    "module": "Authentication",
+    "requirement": "US-101",
+    "priority": "high",
+    "type": "functional",
+    "est_minutes": "10",
+    "preconditions": "A verified account exists",
+    "steps": [
+      {
+        "action": "Open the sign-in page",
+        "expected": "The form is shown"
+      },
+      {
+        "action": "Enter the email with a wrong password",
+        "expected": "Fields accept the input"
+      },
+      {
+        "action": "Press Sign in",
+        "expected": "A clear error appears and the password field is cleared"
+      }
+    ]
+  },
+  {
+    "title": "Reset a forgotten password by email",
+    "module": "Authentication",
+    "requirement": "US-101",
+    "priority": "high",
+    "type": "functional",
+    "est_minutes": "20",
+    "preconditions": "A verified account exists",
+    "steps": [
+      {
+        "action": "Choose Forgot password",
+        "expected": "The reset form opens"
+      },
+      {
+        "action": "Enter the account email and submit",
+        "expected": "A confirmation message appears"
+      },
+      {
+        "action": "Open the reset link from the email",
+        "expected": "The new password form opens"
+      },
+      {
+        "action": "Set a new password and sign in",
+        "expected": "Sign in succeeds with the new password"
+      }
+    ]
+  },
+  {
+    "title": "Lock the account after five failed attempts",
+    "module": "Authentication",
+    "requirement": "US-101",
+    "priority": "medium",
+    "type": "security",
+    "est_minutes": "15",
+    "preconditions": "A verified account exists",
+    "steps": [
+      {
+        "action": "Enter a wrong password five times",
+        "expected": "Each attempt shows an error"
+      },
+      {
+        "action": "Enter the correct password",
+        "expected": "The account is locked and a recovery option is offered"
+      }
+    ]
+  },
+  {
+    "title": "Sign up with a new email",
+    "module": "Authentication",
+    "requirement": "US-101",
+    "priority": "high",
+    "type": "functional",
+    "est_minutes": "15",
+    "preconditions": "The email is not registered",
+    "steps": [
+      {
+        "action": "Open the sign-up page",
+        "expected": "The form is shown"
+      },
+      {
+        "action": "Fill in name, email and password",
+        "expected": "The password strength hint updates"
+      },
+      {
+        "action": "Submit the form",
+        "expected": "A verification email is sent"
+      }
+    ]
+  },
+  {
+    "title": "Sign out ends the session",
+    "module": "Authentication",
+    "requirement": "US-101",
+    "priority": "medium",
+    "type": "regression",
+    "est_minutes": "5",
+    "preconditions": "The user is signed in",
+    "steps": [
+      {
+        "action": "Open the user menu and press Sign out",
+        "expected": "The sign-in page opens"
+      },
+      {
+        "action": "Press the browser Back button",
+        "expected": "Protected pages are not shown"
+      }
+    ]
+  },
+  {
+    "title": "Session expires after inactivity",
+    "module": "Authentication",
+    "requirement": "US-101",
+    "priority": "low",
+    "type": "security",
+    "est_minutes": "35",
+    "preconditions": "The user is signed in",
+    "steps": [
+      {
+        "action": "Leave the app idle past the timeout",
+        "expected": "A session expired message appears"
+      },
+      {
+        "action": "Press any button",
+        "expected": "The sign-in page opens"
+      }
+    ]
+  },
+  {
+    "title": "Search by product name",
+    "module": "Catalogue",
+    "requirement": "US-102",
+    "priority": "high",
+    "type": "functional",
+    "est_minutes": "10",
+    "preconditions": "Products exist",
+    "steps": [
+      {
+        "action": "Type \"silk saree\" in the search box",
+        "expected": "Suggestions appear while typing"
+      },
+      {
+        "action": "Press Enter",
+        "expected": "Matching products are listed"
+      }
+    ]
+  },
+  {
+    "title": "Search with no results",
+    "module": "Catalogue",
+    "requirement": "US-102",
+    "priority": "medium",
+    "type": "usability",
+    "est_minutes": "5",
+    "preconditions": "Products exist",
+    "steps": [
+      {
+        "action": "Search for \"zzzzqqq\"",
+        "expected": "A friendly no results message and suggestions are shown"
+      }
+    ]
+  },
+  {
+    "title": "Filter products by price range",
+    "module": "Catalogue",
+    "requirement": "US-102",
+    "priority": "medium",
+    "type": "functional",
+    "est_minutes": "10",
+    "preconditions": "Products exist",
+    "steps": [
+      {
+        "action": "Open the price filter",
+        "expected": "The slider is shown"
+      },
+      {
+        "action": "Set the range 500 to 1500",
+        "expected": "Only products in range remain"
+      },
+      {
+        "action": "Clear the filter",
+        "expected": "All products return"
+      }
+    ]
+  },
+  {
+    "title": "Sort products by price low to high",
+    "module": "Catalogue",
+    "requirement": "US-102",
+    "priority": "low",
+    "type": "functional",
+    "est_minutes": "5",
+    "preconditions": "Products exist",
+    "steps": [
+      {
+        "action": "Choose Sort by price low to high",
+        "expected": "Prices ascend from top to bottom"
+      }
+    ]
+  },
+  {
+    "title": "Show out-of-stock products clearly",
+    "module": "Catalogue",
+    "requirement": "US-102",
+    "priority": "medium",
+    "type": "usability",
+    "est_minutes": "10",
+    "preconditions": "One product has zero stock",
+    "steps": [
+      {
+        "action": "Open the out-of-stock product",
+        "expected": "A Sold out label shows and Add to cart is disabled"
+      }
+    ]
+  },
+  {
+    "title": "Open a product from a shared link",
+    "module": "Catalogue",
+    "requirement": "US-102",
+    "priority": "low",
+    "type": "regression",
+    "est_minutes": "5",
+    "preconditions": "Product link available",
+    "steps": [
+      {
+        "action": "Paste the product link in a new tab",
+        "expected": "The product page opens with correct price and images"
+      }
+    ]
+  },
+  {
+    "title": "Product images load on a slow network",
+    "module": "Catalogue",
+    "requirement": "US-102",
+    "priority": "low",
+    "type": "performance",
+    "est_minutes": "20",
+    "preconditions": "Network throttled to 3G",
+    "steps": [
+      {
+        "action": "Open a product page",
+        "expected": "Placeholders show first"
+      },
+      {
+        "action": "Wait for loading",
+        "expected": "Images appear within 8 seconds"
+      }
+    ]
+  },
+  {
+    "title": "Add an item to the cart",
+    "module": "Cart",
+    "requirement": "US-103",
+    "priority": "critical",
+    "type": "smoke",
+    "est_minutes": "10",
+    "preconditions": "Products exist",
+    "steps": [
+      {
+        "action": "Open a product and press Add to cart",
+        "expected": "A confirmation shows and the cart count increases"
+      },
+      {
+        "action": "Open the cart",
+        "expected": "The item, price and quantity are correct"
+      }
+    ]
+  },
+  {
+    "title": "Change item quantity in the cart",
+    "module": "Cart",
+    "requirement": "US-103",
+    "priority": "medium",
+    "type": "functional",
+    "est_minutes": "10",
+    "preconditions": "Cart has one item",
+    "steps": [
+      {
+        "action": "Increase quantity to 3",
+        "expected": "Line total and cart total update"
+      },
+      {
+        "action": "Decrease quantity to 1",
+        "expected": "Totals update again"
+      }
+    ]
+  },
+  {
+    "title": "Remove an item from the cart",
+    "module": "Cart",
+    "requirement": "US-103",
+    "priority": "medium",
+    "type": "functional",
+    "est_minutes": "5",
+    "preconditions": "Cart has two items",
+    "steps": [
+      {
+        "action": "Press Remove on the first item",
+        "expected": "The item disappears and an Undo option is offered"
+      },
+      {
+        "action": "Press Undo",
+        "expected": "The item returns"
+      }
+    ]
+  },
+  {
+    "title": "Cart survives sign in",
+    "module": "Cart",
+    "requirement": "US-103",
+    "priority": "high",
+    "type": "regression",
+    "est_minutes": "15",
+    "preconditions": "A guest cart has items",
+    "steps": [
+      {
+        "action": "Sign in from the cart page",
+        "expected": "The guest items merge into the account cart"
+      }
+    ]
+  },
+  {
+    "title": "Cannot add more than available stock",
+    "module": "Cart",
+    "requirement": "US-103",
+    "priority": "high",
+    "type": "functional",
+    "est_minutes": "10",
+    "preconditions": "A product has 2 in stock",
+    "steps": [
+      {
+        "action": "Set quantity to 3",
+        "expected": "A maximum quantity message appears and the total stays at 2"
+      }
+    ]
+  },
+  {
+    "title": "Cart total includes delivery charge",
+    "module": "Cart",
+    "requirement": "US-103",
+    "priority": "critical",
+    "type": "functional",
+    "est_minutes": "10",
+    "preconditions": "Cart below the free delivery limit",
+    "steps": [
+      {
+        "action": "Open the cart",
+        "expected": "Delivery charge is listed"
+      },
+      {
+        "action": "Add items past the free delivery limit",
+        "expected": "Delivery charge becomes free"
+      }
+    ]
+  },
+  {
+    "title": "Checkout as a guest",
+    "module": "Checkout",
+    "requirement": "US-104",
+    "priority": "high",
+    "type": "functional",
+    "est_minutes": "20",
+    "preconditions": "Cart has items; user signed out",
+    "steps": [
+      {
+        "action": "Press Checkout",
+        "expected": "Guest checkout option is offered"
+      },
+      {
+        "action": "Enter address and phone",
+        "expected": "Fields validate correctly"
+      },
+      {
+        "action": "Choose a delivery slot",
+        "expected": "The summary shows the slot"
+      }
+    ]
+  },
+  {
+    "title": "Checkout as a signed-in member with saved address",
+    "module": "Checkout",
+    "requirement": "US-104",
+    "priority": "high",
+    "type": "functional",
+    "est_minutes": "15",
+    "preconditions": "Member has a saved address",
+    "steps": [
+      {
+        "action": "Press Checkout",
+        "expected": "The saved address is preselected"
+      },
+      {
+        "action": "Press Continue",
+        "expected": "The payment step opens"
+      }
+    ]
+  },
+  {
+    "title": "Apply a valid Diwali coupon",
+    "module": "Checkout",
+    "requirement": "US-104",
+    "priority": "high",
+    "type": "functional",
+    "est_minutes": "10",
+    "preconditions": "Coupon DIWALI10 is active",
+    "steps": [
+      {
+        "action": "Enter DIWALI10 in the coupon box",
+        "expected": "The discount line appears"
+      },
+      {
+        "action": "Check the order total",
+        "expected": "Total equals subtotal minus 10 percent"
+      }
+    ]
+  },
+  {
+    "title": "Reject an expired coupon",
+    "module": "Checkout",
+    "requirement": "US-104",
+    "priority": "medium",
+    "type": "functional",
+    "est_minutes": "5",
+    "preconditions": "Coupon OLD50 is expired",
+    "steps": [
+      {
+        "action": "Enter OLD50",
+        "expected": "An expired message shows and total is unchanged"
+      }
+    ]
+  },
+  {
+    "title": "Validate the pin code",
+    "module": "Checkout",
+    "requirement": "US-104",
+    "priority": "medium",
+    "type": "functional",
+    "est_minutes": "10",
+    "preconditions": "Checkout address step open",
+    "steps": [
+      {
+        "action": "Enter pin code 12345",
+        "expected": "An invalid pin code message appears"
+      },
+      {
+        "action": "Enter pin code 380001",
+        "expected": "City and state fill in automatically"
+      }
+    ]
+  },
+  {
+    "title": "Delivery not available for unserviceable pin code",
+    "module": "Checkout",
+    "requirement": "US-104",
+    "priority": "medium",
+    "type": "usability",
+    "est_minutes": "10",
+    "preconditions": "Checkout address step open",
+    "steps": [
+      {
+        "action": "Enter an unserviceable pin code",
+        "expected": "A clear not deliverable message appears and Continue is disabled"
+      }
+    ]
+  },
+  {
+    "title": "Pay with UPI",
+    "module": "Payments",
+    "requirement": "US-105",
+    "priority": "critical",
+    "type": "smoke",
+    "est_minutes": "20",
+    "preconditions": "Order ready for payment",
+    "steps": [
+      {
+        "action": "Choose UPI and enter a test UPI ID",
+        "expected": "The ID is accepted"
+      },
+      {
+        "action": "Approve the request in the test UPI app",
+        "expected": "Payment is confirmed"
+      },
+      {
+        "action": "Wait for redirect",
+        "expected": "The order confirmation page opens"
+      }
+    ]
+  },
+  {
+    "title": "Pay with a credit card",
+    "module": "Payments",
+    "requirement": "US-105",
+    "priority": "critical",
+    "type": "smoke",
+    "est_minutes": "20",
+    "preconditions": "Order ready for payment",
+    "steps": [
+      {
+        "action": "Choose Card and enter the test card",
+        "expected": "Card type is detected"
+      },
+      {
+        "action": "Complete the 3-D Secure step",
+        "expected": "Payment is confirmed"
+      }
+    ]
+  },
+  {
+    "title": "Show a clear message when payment fails",
+    "module": "Payments",
+    "requirement": "US-105",
+    "priority": "high",
+    "type": "functional",
+    "est_minutes": "15",
+    "preconditions": "Order ready; test card set to decline",
+    "steps": [
+      {
+        "action": "Pay with the declined test card",
+        "expected": "A plain-language failure message appears"
+      },
+      {
+        "action": "Press Try again",
+        "expected": "The payment options are shown and the cart is intact"
+      }
+    ]
+  },
+  {
+    "title": "Payment is not charged twice on double click",
+    "module": "Payments",
+    "requirement": "US-105",
+    "priority": "critical",
+    "type": "security",
+    "est_minutes": "15",
+    "preconditions": "Order ready for payment",
+    "steps": [
+      {
+        "action": "Double-click Pay now",
+        "expected": "Only one payment request is sent"
+      },
+      {
+        "action": "Check the order list",
+        "expected": "Exactly one order exists"
+      }
+    ]
+  },
+  {
+    "title": "Refund an order to the original method",
+    "module": "Payments",
+    "requirement": "US-105",
+    "priority": "high",
+    "type": "integration",
+    "est_minutes": "30",
+    "preconditions": "A paid order exists",
+    "steps": [
+      {
+        "action": "Cancel the order",
+        "expected": "Refund is started"
+      },
+      {
+        "action": "Check the payment status after the refund window",
+        "expected": "Status shows Refunded with the amount"
+      }
+    ]
+  },
+  {
+    "title": "Send the GST invoice by email",
+    "module": "Payments",
+    "requirement": "US-108",
+    "priority": "medium",
+    "type": "functional",
+    "est_minutes": "15",
+    "preconditions": "A paid order exists",
+    "steps": [
+      {
+        "action": "Open the order and press Email invoice",
+        "expected": "A success message appears"
+      },
+      {
+        "action": "Open the email and the attachment",
+        "expected": "The invoice shows the correct GSTIN and tax split"
+      }
+    ]
+  },
+  {
+    "title": "Invoice PDF has the correct layout",
+    "module": "Payments",
+    "requirement": "US-108",
+    "priority": "low",
+    "type": "usability",
+    "est_minutes": "10",
+    "preconditions": "A paid order exists",
+    "steps": [
+      {
+        "action": "Download the invoice PDF",
+        "expected": "It opens without errors"
+      },
+      {
+        "action": "Check logo, address and totals",
+        "expected": "Nothing is cut off"
+      }
+    ]
+  },
+  {
+    "title": "Cash on delivery limit is enforced",
+    "module": "Payments",
+    "requirement": "US-105",
+    "priority": "medium",
+    "type": "functional",
+    "est_minutes": "10",
+    "preconditions": "Cart total above the COD limit",
+    "steps": [
+      {
+        "action": "Choose Cash on delivery",
+        "expected": "A message explains the limit and COD is disabled"
+      }
+    ]
+  },
+  {
+    "title": "Track an order through its stages",
+    "module": "Orders",
+    "requirement": "US-106",
+    "priority": "high",
+    "type": "functional",
+    "est_minutes": "15",
+    "preconditions": "A shipped order exists",
+    "steps": [
+      {
+        "action": "Open Orders and select the order",
+        "expected": "Timeline shows Placed, Packed, Shipped"
+      },
+      {
+        "action": "Refresh after delivery",
+        "expected": "Timeline shows Delivered with the date"
+      }
+    ]
+  },
+  {
+    "title": "Cancel an order before it ships",
+    "module": "Orders",
+    "requirement": "US-106",
+    "priority": "high",
+    "type": "functional",
+    "est_minutes": "10",
+    "preconditions": "A placed, unshipped order exists",
+    "steps": [
+      {
+        "action": "Press Cancel order and confirm",
+        "expected": "Status becomes Cancelled"
+      },
+      {
+        "action": "Check the email",
+        "expected": "A cancellation email arrives"
+      }
+    ]
+  },
+  {
+    "title": "Cannot cancel after the order ships",
+    "module": "Orders",
+    "requirement": "US-106",
+    "priority": "medium",
+    "type": "functional",
+    "est_minutes": "5",
+    "preconditions": "A shipped order exists",
+    "steps": [
+      {
+        "action": "Open the shipped order",
+        "expected": "Cancel order is not offered; Return is offered after delivery"
+      }
+    ]
+  },
+  {
+    "title": "Start a return within the return window",
+    "module": "Orders",
+    "requirement": "US-106",
+    "priority": "high",
+    "type": "functional",
+    "est_minutes": "20",
+    "preconditions": "A delivered order within 7 days",
+    "steps": [
+      {
+        "action": "Press Return and pick a reason",
+        "expected": "The reason is required"
+      },
+      {
+        "action": "Choose a pickup slot and submit",
+        "expected": "A return request number is shown"
+      }
+    ]
+  },
+  {
+    "title": "Return is refused after the window closes",
+    "module": "Orders",
+    "requirement": "US-106",
+    "priority": "medium",
+    "type": "functional",
+    "est_minutes": "5",
+    "preconditions": "A delivered order older than 7 days",
+    "steps": [
+      {
+        "action": "Open the order",
+        "expected": "Return is not offered and the rule is explained"
+      }
+    ]
+  },
+  {
+    "title": "Order history lists newest first",
+    "module": "Orders",
+    "requirement": "US-106",
+    "priority": "low",
+    "type": "usability",
+    "est_minutes": "5",
+    "preconditions": "Member has several orders",
+    "steps": [
+      {
+        "action": "Open Orders",
+        "expected": "The newest order is at the top"
+      }
+    ]
+  },
+  {
+    "title": "Update profile name and phone",
+    "module": "Account",
+    "requirement": "US-107",
+    "priority": "medium",
+    "type": "functional",
+    "est_minutes": "10",
+    "preconditions": "The user is signed in",
+    "steps": [
+      {
+        "action": "Open Profile and edit the name and phone",
+        "expected": "Fields accept valid input"
+      },
+      {
+        "action": "Press Save",
+        "expected": "A saved message shows and the header name updates"
+      }
+    ]
+  },
+  {
+    "title": "Add and delete a saved address",
+    "module": "Account",
+    "requirement": "US-107",
+    "priority": "medium",
+    "type": "functional",
+    "est_minutes": "10",
+    "preconditions": "The user is signed in",
+    "steps": [
+      {
+        "action": "Add a new address",
+        "expected": "It appears in the list"
+      },
+      {
+        "action": "Delete the address",
+        "expected": "It is removed after confirmation"
+      }
+    ]
+  },
+  {
+    "title": "Add a product to the wishlist",
+    "module": "Account",
+    "requirement": "US-107",
+    "priority": "low",
+    "type": "functional",
+    "est_minutes": "5",
+    "preconditions": "The user is signed in",
+    "steps": [
+      {
+        "action": "Press the heart on a product",
+        "expected": "The product appears in the wishlist"
+      }
+    ]
+  },
+  {
+    "title": "Change the account password",
+    "module": "Account",
+    "requirement": "US-107",
+    "priority": "high",
+    "type": "security",
+    "est_minutes": "10",
+    "preconditions": "The user is signed in",
+    "steps": [
+      {
+        "action": "Enter the current and new password",
+        "expected": "Strength hint updates"
+      },
+      {
+        "action": "Submit and sign in again with the new password",
+        "expected": "Sign in succeeds; the old password fails"
+      }
+    ]
+  },
+  {
+    "title": "Delete the account",
+    "module": "Account",
+    "requirement": "US-107",
+    "priority": "low",
+    "type": "security",
+    "est_minutes": "15",
+    "preconditions": "The user is signed in",
+    "steps": [
+      {
+        "action": "Press Delete account and confirm with the password",
+        "expected": "The account is removed and the user is signed out"
+      },
+      {
+        "action": "Try to sign in again",
+        "expected": "Sign in fails"
+      }
+    ]
+  },
+  {
+    "title": "Switch language to Gujarati",
+    "module": "Account",
+    "requirement": "US-107",
+    "priority": "low",
+    "type": "usability",
+    "est_minutes": "10",
+    "preconditions": "The user is signed in",
+    "steps": [
+      {
+        "action": "Choose Gujarati in the language menu",
+        "expected": "Labels switch to Gujarati"
+      },
+      {
+        "action": "Reload the page",
+        "expected": "The choice is remembered"
+      }
+    ]
+  },
+  {
+    "title": "Pages work with the keyboard only",
+    "module": "Catalogue",
+    "requirement": "US-102",
+    "priority": "medium",
+    "type": "usability",
+    "est_minutes": "20",
+    "preconditions": "Products exist",
+    "steps": [
+      {
+        "action": "Use Tab to move through the catalogue",
+        "expected": "Focus is always visible and in a logical order"
+      },
+      {
+        "action": "Open a product with Enter",
+        "expected": "The product page opens"
+      }
+    ]
+  },
+  {
+    "title": "Home page loads under 3 seconds",
+    "module": "Catalogue",
+    "requirement": "US-102",
+    "priority": "medium",
+    "type": "performance",
+    "est_minutes": "15",
+    "preconditions": "Cache cleared",
+    "steps": [
+      {
+        "action": "Open the home page on the QA environment",
+        "expected": "Largest content appears within 3 seconds"
+      }
+    ]
+  },
+  {
+    "title": "Checkout works on a small phone screen",
+    "module": "Checkout",
+    "requirement": "US-104",
+    "priority": "high",
+    "type": "usability",
+    "est_minutes": "20",
+    "preconditions": "A 360 pixel wide browser window",
+    "steps": [
+      {
+        "action": "Go through checkout from cart to payment",
+        "expected": "No horizontal scrolling and buttons stay reachable"
+      }
+    ]
+  },
+  {
+    "title": "Order confirmation email arrives",
+    "module": "Orders",
+    "requirement": "US-106",
+    "priority": "medium",
+    "type": "integration",
+    "est_minutes": "15",
+    "preconditions": "A new paid order",
+    "steps": [
+      {
+        "action": "Place an order",
+        "expected": "The confirmation page shows the order number"
+      },
+      {
+        "action": "Check the inbox within 2 minutes",
+        "expected": "The email has the same number and total"
+      }
+    ]
+  }
+]

@@ -1,0 +1,8 @@
+﻿title,module,requirement,priority,type,est_minutes,preconditions,step_action,step_expected
+Valid case that imports fine,Cart,US-103,high,functional,10,,Open the cart,It opens
+Case with no steps,Cart,US-103,high,functional,10,,,
+Case with a bad priority,Cart,US-103,urgent,functional,10,,Open,Opens
+Case with an unknown folder,Basket,US-103,high,functional,10,,Open,Opens
+Case with an unknown requirement,Cart,US-999,high,functional,10,,Open,Opens
+Case with a bad duration,Cart,US-103,high,functional,ten,,Open,Opens
+Valid case that imports fine,Cart,US-103,low,functional,5,,Duplicate title inside this file,Rejected

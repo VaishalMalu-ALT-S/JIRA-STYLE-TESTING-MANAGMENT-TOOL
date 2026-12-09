@@ -1,0 +1,4 @@
+﻿name,url
+QA,https://qa.rangoli.example
+Staging,https://staging.rangoli.example
+UAT,https://uat.rangoli.example

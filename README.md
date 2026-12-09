@@ -93,6 +93,10 @@ This is a summary. The exact rules are in the [permission matrix](docs/RLS_PERMI
 7. **Fix and retest.** A developer moves the defect to *Ready for retest*; a tester runs it from the retest queue.
 8. **Review** *Dashboard*, *Traceability* and *Reports*. Calculate the month under *Billing*.
 
+## Sample data
+
+The [sample-data](sample-data/README.md) folder holds ready-made files for a fictional online store: 50 test cases (CSV, Excel and JSON), folders, requirements, environments, holidays and a file with deliberate mistakes. Follow the order in its README.
+
 ## Getting started
 
 Requirements: Node.js, npm and a Supabase project.

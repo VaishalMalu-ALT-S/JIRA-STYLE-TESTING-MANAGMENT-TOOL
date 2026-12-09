@@ -1,0 +1,8 @@
+﻿name,description
+Authentication,"Sign in, sign up, password reset"
+Catalogue,"Browse, search and filter products"
+Cart,"Adding, changing and saving cart items"
+Checkout,"Address, delivery, coupons"
+Payments,"UPI, cards, refunds, invoices"
+Orders,"Tracking, cancellation, returns"
+Account,"Profile, addresses, wishlist"

@@ -1,0 +1,23 @@
+﻿title,module,requirement,priority,type,est_minutes,preconditions,step_action,step_expected
+Add an item to the cart,Cart,US-103,critical,smoke,10,Products exist,Open a product and press Add to cart,A confirmation shows and the cart count increases
+,,,,,,,Open the cart,"The item, price and quantity are correct"
+Change item quantity in the cart,Cart,US-103,medium,functional,10,Cart has one item,Increase quantity to 3,Line total and cart total update
+,,,,,,,Decrease quantity to 1,Totals update again
+Remove an item from the cart,Cart,US-103,medium,functional,5,Cart has two items,Press Remove on the first item,The item disappears and an Undo option is offered
+,,,,,,,Press Undo,The item returns
+Cart survives sign in,Cart,US-103,high,regression,15,A guest cart has items,Sign in from the cart page,The guest items merge into the account cart
+Cannot add more than available stock,Cart,US-103,high,functional,10,A product has 2 in stock,Set quantity to 3,A maximum quantity message appears and the total stays at 2
+Cart total includes delivery charge,Cart,US-103,critical,functional,10,Cart below the free delivery limit,Open the cart,Delivery charge is listed
+,,,,,,,Add items past the free delivery limit,Delivery charge becomes free
+Checkout as a guest,Checkout,US-104,high,functional,20,Cart has items; user signed out,Press Checkout,Guest checkout option is offered
+,,,,,,,Enter address and phone,Fields validate correctly
+,,,,,,,Choose a delivery slot,The summary shows the slot
+Checkout as a signed-in member with saved address,Checkout,US-104,high,functional,15,Member has a saved address,Press Checkout,The saved address is preselected
+,,,,,,,Press Continue,The payment step opens
+Apply a valid Diwali coupon,Checkout,US-104,high,functional,10,Coupon DIWALI10 is active,Enter DIWALI10 in the coupon box,The discount line appears
+,,,,,,,Check the order total,Total equals subtotal minus 10 percent
+Reject an expired coupon,Checkout,US-104,medium,functional,5,Coupon OLD50 is expired,Enter OLD50,An expired message shows and total is unchanged
+Validate the pin code,Checkout,US-104,medium,functional,10,Checkout address step open,Enter pin code 12345,An invalid pin code message appears
+,,,,,,,Enter pin code 380001,City and state fill in automatically
+Delivery not available for unserviceable pin code,Checkout,US-104,medium,usability,10,Checkout address step open,Enter an unserviceable pin code,A clear not deliverable message appears and Continue is disabled
+Checkout works on a small phone screen,Checkout,US-104,high,usability,20,A 360 pixel wide browser window,Go through checkout from cart to payment,No horizontal scrolling and buttons stay reachable

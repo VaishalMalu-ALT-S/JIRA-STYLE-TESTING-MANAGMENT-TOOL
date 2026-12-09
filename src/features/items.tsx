@@ -94,18 +94,18 @@ export function ItemsPage() {
             {FLOW[board].map((status) => {
               const column = rows.filter((i) => classOf(i) === board && i.status === status)
               return (
-                <section key={status} aria-label={label(status)} className="w-[80vw] shrink-0 snap-start sm:w-60 rounded-lg bg-slate-200/60 p-2"
+                <section key={status} aria-label={label(status)} className="board-col w-[80vw] shrink-0 snap-start rounded-2xl p-2.5 sm:w-64 xl:min-w-56 xl:flex-1"
                   onDragOver={(e) => e.preventDefault()}
                   onDrop={(e) => { const id = e.dataTransfer.getData('text/plain'); if (id && !column.some((i) => i.id === id)) move.mutate({ id, status }) }}>
-                  <h2 className="mb-2 text-xs font-semibold text-slate-600 uppercase">{label(status)} · {column.length}</h2>
+                  <h2 className="mb-2.5 px-1 text-xs font-bold tracking-wide text-slate-600 uppercase">{label(status)} · {column.length}</h2>
                   <div className="space-y-2">
                     {column.map((i) => (
-                      <article key={i.id} draggable={staff} onDragStart={(e) => e.dataTransfer.setData('text/plain', i.id)} className="card p-2.5">
+                      <article key={i.id} draggable={staff} onDragStart={(e) => e.dataTransfer.setData('text/plain', i.id)} className="card lift p-3">
                         <Link to={i.id} className="block font-medium hover:text-primary">{i.summary}</Link>
                         <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-500">{i.key}<Badge value={i.type === 'bug' ? i.severity : i.priority} />
                           {i.test_case_id && <Link to={`/p/${projectId}/tests/${i.test_case_id}`} className="text-primary">{cases.data?.find((c) => c.id === i.test_case_id)?.key}</Link>}
                           <span className="ml-auto flex items-center gap-1">{staff && <button type="button" aria-label={`Quick edit ${i.key}`} onClick={() => setQuick(i)}><Pencil className="size-3.5" /></button>}<Avatar name={name(i.assignee_id)} /></span></div>
-                        {staff && <select aria-label={`Move ${i.key}`} className="input mt-2 text-xs" value="" onChange={(e) => e.target.value && move.mutate({ id: i.id, status: e.target.value })}>
+                        {staff && <select aria-label={`Move ${i.key}`} className="input move-menu mt-2 text-xs" value="" onChange={(e) => e.target.value && move.mutate({ id: i.id, status: e.target.value })}>
                           <option value="">Move to…</option>
                           {flow.data?.filter((t) => t.item_class === board && t.from_status === status && !(board === 'defect' && (status === 'ready_for_retest' || t.to_status === 'verified')))
                             .map((t) => <option key={t.id} value={t.to_status}>{label(t.to_status)}</option>)}

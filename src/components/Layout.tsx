@@ -26,6 +26,8 @@ const PROJECT_NAV: { to: string; text: string; icon: DoodleName; roles?: Role[] 
   { to: 'settings', text: 'Settings', icon: 'gear' },
 ]
 
+const GROUPS: Record<string, string> = { '': 'Testing', tests: 'Testing', execute: 'Testing', items: 'Testing', traceability: 'Testing', analytics: 'Testing', schedule: 'Planning', import: 'Planning', reports: 'Admin', activity: 'Admin', settings: 'Admin' }
+
 function Notifications() {
   const uid = useUserId()
   const qc = useQueryClient()
@@ -41,7 +43,7 @@ function Notifications() {
   const markAll = useAction(async () => check(await supabase.from('notifications').update({ read_at: new Date().toISOString() }).is('read_at', null)))
   return (
     <div className="relative">
-      <button type="button" aria-label={`Notifications, ${unread} unread`} aria-expanded={open} onClick={() => setOpen(!open)} className="relative rounded-full px-2 py-1 font-semibold">
+      <button type="button" aria-label={`Notifications, ${unread} unread`} aria-expanded={open} onClick={() => setOpen(!open)} className="chip relative">
         Alerts
         {unread > 0 && <span className="absolute -top-0.5 -right-0.5 rounded-full bg-failure px-1 text-[10px] font-semibold text-white">{unread}</span>}
       </button>
@@ -97,8 +99,12 @@ export function Layout({ projects }: { projects: { id: string; name: string; key
         {link('/projects', 'Projects', 'folder')}
         {link('/organization', 'Organization', 'people')}
         {project && <>
-          <div className="mt-2 border-t border-line pt-2" />
-          {PROJECT_NAV.filter((n) => (!n.roles || (role && is(...n.roles))) && !(n.to.startsWith('items') && role === 'viewer' && !project?.client_sees_defects)).map((n) => link(`/p/${projectId}${n.to && `/${n.to}`}`, n.text, n.icon, !n.to.startsWith('items')))}
+          <div className="mt-1" />
+          {PROJECT_NAV.filter((n) => (!n.roles || (role && is(...n.roles))) && !(n.to.startsWith('items') && role === 'viewer' && !project?.client_sees_defects)).map((n, i, all) => {
+            const group = GROUPS[n.to.split('?')[0]] ?? 'Project'
+            const first = i === 0 || (GROUPS[all[i - 1].to.split('?')[0]] ?? 'Project') !== group
+            return <div key={n.to} className="contents">{first && (collapsed ? <hr className="my-2 border-line" /> : <p className="nav-caption">{group}</p>)}{link(`/p/${projectId}${n.to && `/${n.to}`}`, n.text, n.icon, !n.to.startsWith('items'))}</div>
+          })}
         </>}
         <button type="button" onClick={() => setCollapsed(!collapsed)} aria-label="Toggle sidebar" className="mt-auto flex items-center gap-2.5 px-2.5 py-2 text-slate-500 max-lg:hidden">
           {collapsed ? '»' : '« Collapse'}
@@ -114,11 +120,11 @@ export function Layout({ projects }: { projects: { id: string; name: string; key
           </form>
           <div className="ml-auto flex items-center gap-1 sm:gap-3">
             <button type="button" className="p-1.5 sm:hidden" aria-label="Open search" onClick={() => window.dispatchEvent(new Event('open-palette'))}><Search className="size-5" /></button>
-            <button type="button" className="rounded-md border border-line px-2 py-1 text-xs text-slate-500 max-md:hidden" onClick={() => window.dispatchEvent(new Event('open-palette'))}>Ctrl K</button>
+            <button type="button" className="chip text-slate-500 max-md:hidden" onClick={() => window.dispatchEvent(new Event('open-palette'))}>Ctrl K</button>
             <ThemeToggle />
             <Notifications />
             <details className="relative">
-              <summary className="flex size-8 cursor-pointer list-none items-center justify-center rounded-full bg-indigo font-semibold text-white" aria-label="User menu">{email.slice(0, 1).toUpperCase()}</summary>
+              <summary className="flex size-9 cursor-pointer list-none items-center justify-center rounded-full bg-indigo font-semibold text-white" aria-label="User menu">{email.slice(0, 1).toUpperCase()}</summary>
               <div className="card absolute right-0 z-20 mt-1 w-44 p-1">
                 <Link to="/profile" className="block rounded px-3 py-1.5 hover:bg-slate-50">Profile</Link>
                 <button type="button" className="block w-full rounded px-3 py-1.5 text-left hover:bg-slate-50" onClick={() => supabase.auth.signOut()}>Sign out</button>
@@ -126,12 +132,12 @@ export function Layout({ projects }: { projects: { id: string; name: string; key
             </details>
           </div>
         </header>
-        <nav aria-label="Breadcrumb" className="flex gap-1.5 px-4 pt-3 text-xs text-slate-500">
+        <nav aria-label="Breadcrumb" className="flex gap-1.5 mx-auto w-full max-w-[1500px] px-4 pt-4 text-xs text-slate-500 sm:px-6">
           <Link to="/">Home</Link>
           {project ? <><span>/</span><Link to={`/p/${project.id}`}>{project.name}</Link>{section && <><span>/</span><Link to={`/p/${project.id}/${section}`}>{label(section)}</Link></>}</>
             : pathname !== '/' && <><span>/</span><span>{label(pathname.slice(1))}</span></>}
         </nav>
-        <main className="min-w-0 p-4"><Outlet /></main>
+        <main className="mx-auto w-full min-w-0 max-w-[1500px] p-4 sm:p-6"><Outlet /></main>
         <CommandPalette projectId={project?.id ?? ''} />
       </div>
     </div>
