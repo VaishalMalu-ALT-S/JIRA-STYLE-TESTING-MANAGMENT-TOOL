@@ -7,6 +7,8 @@ import { App } from './App'
 import { ToastProvider } from './components/ui'
 import './index.css'
 
+if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark')
+
 const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: 30_000, retry: 1 } } })
 
 createRoot(document.getElementById('root')!).render(

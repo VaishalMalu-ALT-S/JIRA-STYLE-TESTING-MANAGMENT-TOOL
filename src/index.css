@@ -135,3 +135,17 @@ a:hover .doodle, button:hover .doodle, .lift:hover .doodle { animation: wiggle 0
 @media (pointer: fine) { .move-menu { opacity: 0; height: 0; margin: 0; padding: 0; border: 0; min-height: 0; overflow: hidden; } article:hover .move-menu, .move-menu:focus { opacity: 1; height: auto; margin-top: 0.5rem; padding: 0.25rem 0.5rem; border-width: 1px; } }
 .fc .fc-toolbar-title { font-size: 1.1rem; }
 .fc .fc-button { border-radius: 0.75rem; text-transform: capitalize; }
+
+/* Sign-in page */
+.auth-bg { background: radial-gradient(50rem 32rem at 50% -10%, rgb(139 92 246 / 0.16), transparent 70%), var(--color-canvas); }
+.auth-card { animation: pop 0.7s cubic-bezier(0.2, 0.9, 0.25, 1.1) backwards; box-shadow: 0 30px 70px -30px rgb(91 69 240 / 0.45); }
+@keyframes pop { from { opacity: 0; transform: translateY(24px) scale(0.96); } }
+.step-in { animation: slide 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+@keyframes slide { from { opacity: 0; transform: translateX(18px); } }
+.float-a { animation: bob 7s ease-in-out infinite; }
+.float-b { animation: bob 9s ease-in-out -3s infinite; }
+.float-c { animation: bob 6s ease-in-out -1.5s infinite; }
+@keyframes bob { 50% { transform: translateY(-14px); } }
+.auth-card button[type='submit'] { position: relative; overflow: hidden; }
+.auth-card button[type='submit']::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%); translate: -100% 0; }
+.auth-card button[type='submit']:hover::after { translate: 100% 0; transition: translate 0.7s ease; }

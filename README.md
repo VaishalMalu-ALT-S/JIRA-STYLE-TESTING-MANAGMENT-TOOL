@@ -1,4 +1,6 @@
-# Gujarat · Test & Bug Suite
+# ALT-S Test Suite
+
+Built for ALT-S Technology Private Limited. "ALT-S Test Suite" is a working title: change it in `src/lib/brand.ts`.
 
 A testing management and scheduling system: plan tests, run them, log defects, retest, and report. Built with React and Supabase, with permissions enforced in the database.
 

@@ -93,7 +93,19 @@ test('command palette, dark mode, and one-key failing opens a prefilled bug', as
   await page.screenshot({ path: 'test-results-shots/drawer.png' })
 })
 
-test('signed-out visitors only see the sign-in screen', async ({ page }) => {
+test('signed-out visitors only see the two-step sign-in screen', async ({ page }) => {
   await page.goto(`/p/${pid}/tests`)
-  await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Sign in to continue' })).toBeVisible()
+  await expect(page.getByText('ALT-S Technology Private Limited')).toBeVisible()
+  await expect(page.getByAltText('ALT-S')).toBeVisible()
+  await page.getByLabel('Email').fill('someone@example.test')
+  await page.screenshot({ path: 'test-results-shots/login-1.png' })
+  await page.getByRole('button', { name: 'Continue' }).click()
+  await expect(page.getByLabel('Password')).toBeVisible()
+  await expect(page.getByText('someone@example.test')).toBeVisible()
+  await page.getByRole('button', { name: 'Create an account' }).click()
+  await expect(page.getByLabel('Full name')).toBeVisible()
+  await page.setViewportSize({ width: 375, height: 760 })
+  await page.screenshot({ path: 'test-results-shots/login-mobile.png' })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
 })

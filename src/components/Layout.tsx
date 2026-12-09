@@ -7,6 +7,7 @@ import { check, must, supabase } from '../lib/supabase'
 import type { Role } from '../lib/types'
 import { Doodle, type DoodleName } from './doodles'
 import { CommandPalette, ThemeToggle } from './extras'
+import { PRODUCT } from '../lib/brand'
 import { Mark, useSpotlight } from './motion'
 import { Empty, fmtDateTime, label, useAction } from './ui'
 
@@ -90,7 +91,7 @@ export function Layout({ projects }: { projects: { id: string; name: string; key
   return (
     <div className="flex min-h-screen">
       <aside className={`fixed inset-y-0 z-30 flex shrink-0 flex-col gap-1 overflow-y-auto border-r border-line glass p-3 lg:sticky lg:top-0 lg:h-screen ${collapsed ? 'w-14' : 'w-56'} ${mobile ? '' : 'max-lg:hidden'}`}>
-        <div className="flex items-center gap-2 px-2.5 py-2"><Mark />{!collapsed && <span className="leading-tight"><strong className="block text-base">Gujarat</strong><span className="text-xs text-slate-500">Test &amp; Bug Suite</span></span>}</div>
+        <div className="flex items-center gap-2 px-2.5 py-2"><Mark />{!collapsed && <span className="leading-tight"><strong className="block text-base">ALT-S</strong><span className="text-xs text-slate-500">{PRODUCT.replace('ALT-S ', '')}</span></span>}</div>
         {!collapsed && <select aria-label="Project" className="input my-1 shrink-0 font-semibold" value={project?.id ?? ''} onChange={(e) => { setMobile(false); navigate(e.target.value ? `/p/${e.target.value}` : '/') }}>
           <option value="">All projects</option>
           {projects.map((p) => <option key={p.id} value={p.id}>{p.key} · {p.name}</option>)}
