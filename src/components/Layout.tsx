@@ -49,7 +49,7 @@ function Notifications() {
         {unread > 0 && <span className="absolute -top-0.5 -right-0.5 rounded-full bg-failure px-1 text-[10px] font-semibold text-white">{unread}</span>}
       </button>
       {open && (
-        <div className="card absolute right-0 z-20 mt-1 max-h-96 w-80 overflow-y-auto">
+        <div className="card absolute right-0 z-20 mt-1 max-h-96 w-80 overflow-y-auto max-sm:fixed max-sm:inset-x-2 max-sm:top-full max-sm:w-auto">
           <div className="flex justify-between border-b border-line px-3 py-2"><strong>Notifications</strong>
             <button type="button" className="text-primary disabled:text-slate-400" disabled={!unread} onClick={() => markAll.mutate()}>Mark all read</button></div>
           {q.error ? <p className="p-3 text-failure">{q.error.message}</p> : !q.data?.length ? <Empty>No notifications</Empty> : q.data.map((n) => (

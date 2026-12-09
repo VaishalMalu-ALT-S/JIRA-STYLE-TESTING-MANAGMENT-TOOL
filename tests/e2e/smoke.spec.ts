@@ -109,3 +109,42 @@ test('signed-out visitors only see the two-step sign-in screen', async ({ page }
   await page.screenshot({ path: 'test-results-shots/login-mobile.png' })
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
 })
+
+// A phone or a laptop: menus must float over the page, dialogs must fit the screen, nothing may scroll sideways.
+for (const width of [320, 360, 390, 412, 600, 768, 820, 1024, 1280, 1536]) {
+  test(`menus, dialogs and key screens fit at ${width}px`, async ({ page }) => {
+    test.setTimeout(90_000)
+    await page.setViewportSize({ width, height: width < 700 ? 740 : 860 })
+    await signedIn(page)
+    await page.goto(`/p/${pid}`)
+    await expect(page.getByRole('heading', { level: 1, name: 'QA Execution Dashboard' })).toBeVisible()
+    const header = page.locator('header')
+    const before = (await header.boundingBox())!.height
+    await page.getByRole('button', { name: /^Notifications/ }).click()
+    await expect(page.getByText('Notifications', { exact: true })).toBeVisible()
+    expect((await header.boundingBox())!.height, 'header grew when notifications opened').toBeLessThanOrEqual(before + 1)
+    const panel = (await page.getByText('Mark all read').locator('xpath=ancestor::div[contains(@class,"card")]').boundingBox())!
+    expect(panel.x, 'notifications off the left edge').toBeGreaterThanOrEqual(-1)
+    expect(panel.x + panel.width, 'notifications off the right edge').toBeLessThanOrEqual(width + 1)
+    await page.keyboard.press('Escape')
+    await page.getByRole('button', { name: /^Notifications/ }).click()
+    await page.getByLabel('User menu').click()
+    expect((await header.boundingBox())!.height, 'header grew when user menu opened').toBeLessThanOrEqual(before + 1)
+    const menu = (await page.getByRole('button', { name: 'Sign out' }).boundingBox())!
+    expect(menu.x + menu.width).toBeLessThanOrEqual(width + 1)
+    await page.getByLabel('User menu').click()
+
+    for (const path of [`/p/${pid}/tests`, `/p/${pid}/items`, `/p/${pid}/execute/e1`, `/p/${pid}/schedule`, `/p/${pid}/settings`]) {
+      await page.goto(path)
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `sideways scroll on ${path}`).toBeLessThanOrEqual(1)
+    }
+    await page.goto(`/p/${pid}/tests`)
+    await page.getByRole('button', { name: 'New test case' }).click()
+    const dialog = (await page.getByRole('dialog').boundingBox())!
+    expect(dialog.x).toBeGreaterThanOrEqual(-1)
+    expect(dialog.x + dialog.width).toBeLessThanOrEqual(width + 1)
+    expect(dialog.y).toBeGreaterThanOrEqual(-1)
+    await expect(page.getByRole('button', { name: 'Save' })).toBeVisible()
+  })
+}

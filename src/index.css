@@ -69,13 +69,14 @@ body { background-color: var(--color-canvas); }
 @keyframes drift { to { transform: translate3d(-2%, 2%, 0) scale(1.08); } }
 
 .card {
-  position: relative; border-radius: 1.25rem; box-shadow: 0 1px 2px rgb(20 20 43 / 0.04), 0 12px 32px -18px rgb(91 69 240 / 0.28);
+  border-radius: 1.25rem; box-shadow: 0 1px 2px rgb(20 20 43 / 0.04), 0 12px 32px -18px rgb(91 69 240 / 0.28);
   transition: border-color 0.25s, box-shadow 0.25s, translate 0.25s;
 }
-.card::after {
+.lift::after {
   content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.3s;
   background: radial-gradient(16rem circle at var(--mx, 50%) var(--my, 50%), rgb(139 92 246 / 0.1), transparent 70%);
 }
+.lift { position: relative; }
 .lift:hover::after { opacity: 1; }
 .lift:hover { translate: 0 -4px; border-color: #a99bff; box-shadow: 0 22px 40px -20px rgb(91 69 240 / 0.5); }
 .input { border-radius: 0.8rem; transition: box-shadow 0.2s, border-color 0.2s; }
