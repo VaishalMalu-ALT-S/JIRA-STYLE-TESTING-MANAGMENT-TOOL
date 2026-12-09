@@ -150,7 +150,7 @@ export function Dashboard() {
   ]
   return (
     <Page title={project ? `${project.name} reports` : `${greeting()}. Here is where testing stands.`} actions={s && <ExportButtons name="report-summary" rows={cards.map(([metric, value]) => ({ metric, value: value ?? 'not shared' }))} />}>
-      <div className="flex flex-wrap items-end gap-3">
+      <div className="flex flex-wrap items-end gap-3 [&>label]:max-sm:w-full">
         <div className="card flex gap-1 p-1" role="group" aria-label="Date range">
           {[7, 30, 90].map((days) => {
             const start = isoDay(new Date(Date.now() - (days - 1) * 86_400_000))

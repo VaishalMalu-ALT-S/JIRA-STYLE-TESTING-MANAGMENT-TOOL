@@ -94,7 +94,7 @@ export function Layout({ projects }: { projects: { id: string; name: string; key
         <div className="flex items-center gap-2 px-2.5 py-2"><Mark />{!collapsed && <span className="leading-tight"><strong className="block text-base">ALT-S</strong><span className="text-xs text-slate-500">{PRODUCT.replace('ALT-S ', '')}</span></span>}</div>
         {!collapsed && <select aria-label="Project" className="input my-1 shrink-0 font-semibold" value={project?.id ?? ''} onChange={(e) => { setMobile(false); navigate(e.target.value ? `/p/${e.target.value}` : '/') }}>
           <option value="">All projects</option>
-          {projects.map((p) => <option key={p.id} value={p.id}>{p.key} · {p.name}</option>)}
+          {projects.map((p) => <option key={p.id} value={p.id}>{p.key} · {p.name.length > 26 ? `${p.name.slice(0, 25)}…` : p.name}</option>)}
         </select>}
         {link('/', 'Overview', 'home')}
         {link('/projects', 'Projects', 'folder')}
@@ -121,7 +121,7 @@ export function Layout({ projects }: { projects: { id: string; name: string; key
           </form>
           <div className="ml-auto flex items-center gap-1 sm:gap-3">
             <button type="button" className="p-1.5 sm:hidden" aria-label="Open search" onClick={() => window.dispatchEvent(new Event('open-palette'))}><Search className="size-5" /></button>
-            <button type="button" className="chip text-slate-500 max-md:hidden" onClick={() => window.dispatchEvent(new Event('open-palette'))}>Ctrl K</button>
+            <button type="button" className="chip hide-lg text-slate-500" onClick={() => window.dispatchEvent(new Event('open-palette'))}>Ctrl K</button>
             <ThemeToggle />
             <Notifications />
             <details className="relative">

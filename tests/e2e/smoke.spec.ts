@@ -148,3 +148,21 @@ for (const width of [320, 360, 390, 412, 600, 768, 820, 1024, 1280, 1536]) {
     await expect(page.getByRole('button', { name: 'Save' })).toBeVisible()
   })
 }
+
+for (const width of [320, 375, 412, 768]) {
+  test(`mobile drawer is solid and header stays on one line at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 740 })
+    await signedIn(page)
+    await page.goto(`/p/${pid}`)
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    const h = (await page.locator('header').boundingBox())!.height
+    expect(h, 'header wrapped onto two lines').toBeLessThan(64)
+    await page.getByLabel('Open menu').click()
+    const aside = page.locator('aside')
+    expect(await aside.evaluate((el) => getComputedStyle(el).backdropFilter)).toBe('none')
+    const box = (await aside.boundingBox())!
+    expect(box.width).toBeLessThanOrEqual(width * 0.9)
+    await page.screenshot({ path: `test-results-shots/drawer-${width}.png` })
+    await expect(page.getByText('Test Repository')).toBeVisible()
+  })
+}

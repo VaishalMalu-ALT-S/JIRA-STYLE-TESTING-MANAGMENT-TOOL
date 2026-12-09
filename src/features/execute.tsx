@@ -36,9 +36,9 @@ export function ExecuteList() {
 
   return (
     <Page title="Run tests">
-      <div className="card flex flex-wrap gap-3 p-3">
-        <Field label="Environment"><select className="input w-52" value={env} onChange={(e) => setEnv(e.target.value)}><option value="">Not specified</option>{envs.data?.map((e) => <option key={e.id} value={e.id}>{e.name}</option>)}</select></Field>
-        <Field label="Build version"><input className="input w-52" value={build} onChange={(e) => setBuild(e.target.value)} /></Field>
+      <div className="card flex flex-col gap-3 p-4 sm:flex-row sm:flex-wrap">
+        <Field label="Environment"><select className="input w-full sm:w-52" value={env} onChange={(e) => setEnv(e.target.value)}><option value="">Not specified</option>{envs.data?.map((e) => <option key={e.id} value={e.id}>{e.name}</option>)}</select></Field>
+        <Field label="Build version"><input className="input w-full sm:w-52" value={build} onChange={(e) => setBuild(e.target.value)} /></Field>
       </div>
       {is('admin', 'pm', 'qa_lead', 'tester') && <div className="card p-3"><Field label="Run any test now">
         <select className="input" value="" disabled={start.isPending} onChange={(e) => e.target.value && start.mutate({ caseId: e.target.value })}>
@@ -203,7 +203,7 @@ export function ExecutionDetail() {
       {run && <Page title={c ? `${c.key} · ${c.title}` : 'Execution'} actions={run.completed_at && <>
         {is('admin', 'pm', 'qa_lead', 'tester') && <Button disabled={again.isPending} onClick={() => again.mutate()}>Run again</Button>}
         {is('admin', 'pm') && <Button onClick={() => billable.mutate(!run.billable_approved)}>{run.billable_approved ? 'Remove billable approval' : 'Approve as billable'}</Button>}</>}>
-        <p className="text-slate-500"><Badge value={run.result} /> {name(run.tester_id)} · {fmtDateTime(run.started_at)} · version {run.case_version}{run.build && ` · build ${run.build}`}{run.retest_of && ' · retest'}</p>
+        <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-slate-500"><Badge value={run.result} /> {name(run.tester_id)} · {fmtDateTime(run.started_at)} · version {run.case_version}{run.build && ` · build ${run.build}`}{run.retest_of && ' · retest'}</p>
         {run.result === 'pass' && <CycleCelebration caseId={run.test_case_id} />}
         <Runner key={`${run.id}-${run.completed_at}`} run={run} initial={q.data!.steps} />
       </Page>}
